@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* MyCV design tokens (from the Figma design system). */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-iris-50: #eef0fe;
+  --color-iris-100: #dfe3fd;
+  --color-iris-200: #c3cafb;
+  --color-iris-300: #9ca7f7;
+  --color-iris-400: #7584f3;
+  --color-iris-500: #5267f0;
+  --color-iris-600: #3f51d9;
+  --color-iris-700: #3442b3;
+  --color-violet: #b28bfd;
+  --color-indigo: #3736e5;
+  --color-navy: #101537;
+  --color-navy-800: #1a2050;
+  --color-navy-700: #252c63;
+
+  --color-ink: #171a39;
+  --color-muted: #6b6f8a;
+  --color-subtle: #9a9db3;
+  --color-line: #e7e8f2;
+  --color-canvas: #f8f8fd;
+
+  --color-success: #1fa971;
+  --color-success-soft: #e6f6ef;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef4e2;
+  --color-error: #e5484d;
+  --color-error-soft: #fdecec;
+  --color-info: #2e90fa;
+  --color-info-soft: #e9f3fe;
+
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgb(16 21 55 / 0.04), 0 1px 1px rgb(16 21 55 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(16 21 55 / 0.18), 0 2px 6px rgb(16 21 55 / 0.06);
+}
+
+@layer base {
+  /* Grid items default to min-width:auto, so one wide child (a long file name, a row of buttons) would
+     widen the whole page on phones. Letting them shrink keeps every layout inside the screen. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-canvas text-ink font-sans text-sm; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-iris-500; }
+}
