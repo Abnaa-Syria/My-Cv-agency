@@ -11,6 +11,7 @@ import { DataTable, Pagination, Toolbar } from '../ui/table.jsx';
 import { Modal } from '../ui/overlay.jsx';
 import { AuthedAvatar, BackLink, DetailHeader, FileRow, PageSkeleton, Section, Stepper, Timeline } from '../ui/detail.jsx';
 import { useViewer, useFilterOptions, SUBMISSION_STATUS, SUBMISSION_LABEL, options } from './common.jsx';
+import { Slot } from '../extensions.jsx';
 
 const DOC_LABEL = { PHOTO: 'Personal photo', PASSPORT_IMAGE: 'Passport', PASSPORT_COPY: 'Passport copy', SUPPORTING: 'Supporting document' };
 const END_LABEL = { SELECTED: 'Ended: selected', REJECTED: 'Ended: rejected', EXPIRED: 'Expired after 72 hours', RELEASED: 'Released early' };
@@ -99,7 +100,7 @@ export function SubmissionsPage() {
       : 'Every CV sent from a supply agency to a receiving agency.';
   return (
     <>
-      <PageHeader title={submissionsTitle(viewer)} description={description} />
+      <PageHeader title={submissionsTitle(viewer)} description={description} actions={<Slot name="SubmissionsActions" />} />
       <SubmissionsTable />
     </>
   );
@@ -323,6 +324,7 @@ export function SubmissionDetailPage() {
         </div>
 
         <div className="space-y-6">
+          <Slot name="SubmissionPanel" s={s} />
           <Section title="Progress" description={`Step ${Math.min(s.progress.current, s.progress.total)} of ${s.progress.total}`}>
             <Stepper stages={s.progress.stages} />
           </Section>

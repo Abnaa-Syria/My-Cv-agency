@@ -22,10 +22,11 @@ export function useViewer() {
 export function useFilterOptions(viewer, { agencyType } = {}) {
   const agencies = useApi(viewer.platform && agencyType ? '/agencies' : null, { type: agencyType, pageSize: 100 });
   const { can } = useAuth();
-  const employees = useApi(!viewer.platform && can('agency.employees.view') ? '/employees' : null, { pageSize: 100 });
+  // Dashboard users who worked on the web are included, so “Added by” / “Sent by” filters cover their work too.
+  const employees = useApi(!viewer.platform && can('agency.employees.view') ? '/employees' : null, { pageSize: 100, operators: 'true' });
   return {
     agencies: (agencies.data?.data ?? []).map((a) => ({ value: a.id, label: a.name })),
-    employees: (employees.data?.data ?? []).map((e) => ({ value: e.id, label: e.fullName })),
+    employees: (employees.data?.data ?? []).map((e) => ({ value: e.id, label: e.viaDashboard ? `${e.fullName} (web dashboard)` : e.fullName })),
   };
 }
 

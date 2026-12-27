@@ -4,7 +4,7 @@ import { useApi } from '../shared/hooks.js';
 import { useAuth } from '../shared/auth.jsx';
 import { fmtNumber } from '../shared/format.js';
 import { usePeriod, PeriodPicker, downloadCsv, isoDay } from '../shared/period.jsx';
-import { Button, Card, CardHeader, PageHeader, EmptyState, Identity, Skeleton, StatusBadge, cx } from '../shared/ui/core.jsx';
+import { Badge, Button, Card, CardHeader, PageHeader, EmptyState, Identity, Skeleton, StatusBadge, cx } from '../shared/ui/core.jsx';
 import { DataTable } from '../shared/ui/table.jsx';
 import { GroupedColumnChart } from '../shared/charts.jsx';
 
@@ -86,8 +86,8 @@ export function ReportsPage() {
       <Card className="mt-6 overflow-hidden">
         <DataTable
           columns={[
-            { key: 'name', header: 'Employee', render: (r) => <Identity name={r.fullName} /> },
-            { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+            { key: 'name', header: 'Employee', render: (r) => <Identity name={r.fullName} sub={r.viaDashboard ? 'Worked from the web dashboard' : undefined} /> },
+            { key: 'status', header: 'Status', render: (r) => (r.viaDashboard ? <Badge tone="iris" dot={false}>Dashboard user</Badge> : <StatusBadge status={r.status} />) },
             ...metrics.map((m) => ({ key: m.key, header: m.name, align: 'right', render: (r) => <span className="font-semibold text-ink tabular-nums">{fmtNumber(r[m.key])}</span> })),
             { key: 'total', header: 'Total', align: 'right', render: (r) => <span className="font-bold text-ink tabular-nums">{fmtNumber(r.total)}</span> },
           ]}

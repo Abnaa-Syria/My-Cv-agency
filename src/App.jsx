@@ -14,6 +14,9 @@ import { config } from './config.js';
 import { OverviewPage } from './pages/OverviewPage.jsx';
 import { ReportsPage } from './pages/ReportsPage.jsx';
 import { EmployeesPage, UsersPage, RolesPage, AgencyProfilePage } from './pages/TeamPages.jsx';
+import { CandidateFormPage } from './ops/CandidateForm.jsx';
+import { SendCvsPage } from './ops/SendCvsPage.jsx';
+import { HiringPage } from './ops/HiringPage.jsx';
 
 const gated = (permission, element) => <RequirePermission permission={permission}>{element}</RequirePermission>;
 
@@ -28,6 +31,11 @@ function Home() {
 function SupplyOnly({ children }) {
   const { user } = useAuth();
   return user.agency?.type === 'SUPPLY' ? children : <Navigate to="/submissions" replace />;
+}
+
+function DemandOnly({ children }) {
+  const { user } = useAuth();
+  return user.agency?.type === 'DEMAND' ? children : <Navigate to="/submissions" replace />;
 }
 
 const EmployeeDetail = () => {
@@ -55,7 +63,11 @@ export default function App() {
         <Route path="reports" element={gated('agency.reports.view', <ReportsPage />)} />
 
         <Route path="candidates" element={gated('agency.records.view', <SupplyOnly><CandidatesPage /></SupplyOnly>)} />
+        <Route path="candidates/new" element={gated('agency.ops.candidates', <SupplyOnly><CandidateFormPage /></SupplyOnly>)} />
         <Route path="candidates/:id" element={gated('agency.records.view', <SupplyOnly><CandidateDetailPage /></SupplyOnly>)} />
+        <Route path="candidates/:id/edit" element={gated('agency.ops.candidates', <SupplyOnly><CandidateFormPage /></SupplyOnly>)} />
+        <Route path="submissions/new" element={gated('agency.ops.submissions', <SupplyOnly><SendCvsPage /></SupplyOnly>)} />
+        <Route path="hiring" element={gated('agency.records.view', <DemandOnly><HiringPage /></DemandOnly>)} />
         <Route path="submissions" element={gated('agency.records.view', <SubmissionsPage />)} />
         <Route path="submissions/:id" element={gated('agency.records.view', <SubmissionDetailPage />)} />
         <Route path="employments" element={gated('agency.records.view', <EmploymentsPage />)} />

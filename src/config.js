@@ -1,4 +1,4 @@
-import { Home2, People, ProfileCircle, ShieldTick, Chart2, Building, Profile2User, Send2, UserTick, Activity } from 'iconsax-react';
+import { Home2, People, ProfileCircle, ShieldTick, Chart2, Building, Profile2User, Send2, UserTick, Activity, TaskSquare } from 'iconsax-react';
 
 /** Everything that differs between the two dashboards lives here; src/shared is identical in both. */
 export const config = {
@@ -8,8 +8,8 @@ export const config = {
   authBase: '/api/v1/dashboard/auth',
   storagePrefix: 'mycv.agency',
   wrongScopeMessage: 'This is a MyCV platform account. Use the admin dashboard instead.',
-  loginHeadline: 'Your agency’s team, in one place.',
-  loginSubline: 'Manage app employees, dashboard access and follow your team’s work.',
+  loginHeadline: 'Your agency’s work, in one place.',
+  loginSubline: 'Do your recruitment work, manage your team and follow every CV.',
   /** Routes of record pages, used by the shared record components to link to each other. */
   links: {
     candidate: (id) => `/candidates/${id}`,
@@ -33,6 +33,7 @@ export const config = {
         { to: '/candidates', label: 'Candidates', icon: Profile2User, permission: 'agency.records.view', agencyType: 'SUPPLY' },
         { to: '/submissions', label: 'Submitted CVs', icon: Send2, permission: 'agency.records.view', agencyType: 'SUPPLY' },
         { to: '/submissions', label: 'Received CVs', icon: Send2, permission: 'agency.records.view', agencyType: 'DEMAND' },
+        { to: '/hiring', label: 'Hiring pipeline', icon: TaskSquare, permission: 'agency.records.view', agencyType: 'DEMAND' },
         { to: '/employments', label: 'Hirings', icon: UserTick, permission: 'agency.records.view' },
         { to: '/activity', label: 'Activity', icon: Activity, permission: 'agency.records.view' },
       ],

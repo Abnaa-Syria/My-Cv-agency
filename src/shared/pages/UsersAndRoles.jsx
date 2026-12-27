@@ -423,12 +423,17 @@ export function RolePage({ basePath, backTo, usersPath, userLink }) {
   );
 }
 
+const GROUP_LABEL = { ops: 'Operations (same as the mobile app)', records: 'Records', dashboard_users: 'Dashboard users' };
+
 function RoleForm({ role, readOnly, permissions, basePath, onSaved, onCancel }) {
   const f = useForm({ name: role?.name ?? '', description: role?.description ?? '', permissions: role?.permissions ?? [] });
   const save = useAction((v) => (role ? api.patch(`${basePath}/${role.id}`, v) : api.post(basePath, v)), { invalidate: [basePath], silentError: true, success: 'Role saved' });
   const groups = useMemo(() => {
     const g = {};
-    for (const p of permissions) (g[humanize(p.code.split('.')[1].toUpperCase())] ??= []).push(p);
+    for (const p of permissions) {
+      const key = p.code.split('.')[1];
+      (g[GROUP_LABEL[key] ?? humanize(key.toUpperCase())] ??= []).push(p);
+    }
     return Object.entries(g);
   }, [permissions]);
   const selected = new Set(f.values.permissions);
@@ -447,7 +452,7 @@ function RoleForm({ role, readOnly, permissions, basePath, onSaved, onCancel }) 
         <div className="mb-2 flex items-center justify-between">
           <p className="text-[13px] font-semibold text-ink">Permissions</p>
           <p className="text-xs text-muted">
-            {selected.size} of {permissions.length} selected
+            {permissions.filter((p) => selected.has(p.code)).length} of {permissions.length} selected
           </p>
         </div>
         {f.errors.permissions && <p className="mb-2 text-xs font-medium text-error">{f.errors.permissions}</p>}

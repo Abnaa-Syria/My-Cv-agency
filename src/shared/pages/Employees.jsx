@@ -37,7 +37,7 @@ export function EmployeesTable({ basePath, linkTo, newPath, canManage, urlState 
     <Card className="overflow-hidden">
       <Toolbar
         actions={
-          canManage && (
+          manageable && (
             <Button icon={Add} onClick={() => navigate(newPath)}>
               Add employee
             </Button>
@@ -185,6 +185,7 @@ export function EmployeeDetailPage({ basePath, backTo, backLabel, editPath, canM
   if (q.isLoading) return <PageSkeleton />;
   const e = q.data;
   const supply = e.agency.type === 'SUPPLY';
+  const manageable = canManage && !e.viaDashboard; // a dashboard user's web account is managed under Dashboard users
 
   return (
     <>
@@ -198,7 +199,7 @@ export function EmployeeDetailPage({ basePath, backTo, backLabel, editPath, canM
             {e.isLocked && <Badge tone="error">Locked</Badge>}
           </>
         }
-        meta={[e.email, e.username && `@${e.username}`, `${e.agency.name} app`].filter(Boolean).join(' · ')}
+        meta={e.viaDashboard ? `Dashboard user · works from the web dashboard · ${e.agency.name}` : [e.email, e.username && `@${e.username}`, `${e.agency.name} app`].filter(Boolean).join(' · ')}
         actions={
           canManage && (
             <>
@@ -232,6 +233,12 @@ export function EmployeeDetailPage({ basePath, backTo, backLabel, editPath, canM
           )
         }
       />
+
+      {e.viaDashboard && (
+        <div className="mb-6 rounded-xl border border-iris-100 bg-iris-50 px-4 py-3 text-sm text-iris-700">
+          This is the work {e.fullName} did from the web dashboard, recorded under their name. They sign in to the dashboard, not the app.
+        </div>
+      )}
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {STATS[e.agency.type].map(([k, label]) => (

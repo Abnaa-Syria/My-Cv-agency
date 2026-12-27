@@ -237,7 +237,7 @@ export function Timeline({ items, links = {}, showSubject = true, empty = 'Nothi
               </p>
               {detail && <p className="mt-0.5 text-sm text-muted">{detail}</p>}
               <p className="mt-0.5 text-xs text-subtle" title={fmtDateTime(a.createdAt)}>
-                {[a.actor?.fullName, a.agency?.name, fmtRelative(a.createdAt)].filter(Boolean).join(' · ')}
+                {[a.actor?.fullName && (a.actor.viaDashboard ? `${a.actor.fullName} (web dashboard)` : a.actor.fullName), a.agency?.name, fmtRelative(a.createdAt)].filter(Boolean).join(' · ')}
               </p>
             </div>
           </li>

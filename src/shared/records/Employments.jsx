@@ -9,6 +9,7 @@ import { FilterDateRange, FilterSelect, SearchInput, Input, Select, Textarea, us
 import { DataTable, Pagination, Toolbar } from '../ui/table.jsx';
 import { AuthedAvatar, BackLink, DetailHeader, FileRow, PageSkeleton, Section, Timeline } from '../ui/detail.jsx';
 import { useViewer, useFilterOptions, options } from './common.jsx';
+import { Slot } from '../extensions.jsx';
 
 const GUARANTEE_LABEL = { NOT_STARTED: 'Not started', ACTIVE: 'In guarantee', COMPLETED: 'Completed', RETURNED: 'Returned' };
 const ARRIVAL_LABEL = { AWAITING: 'Awaiting arrival', ARRIVED: 'Arrived', NOT_ARRIVED: 'Didn’t arrive' };
@@ -29,7 +30,8 @@ function GuaranteeCell({ e }) {
 }
 
 export function EmploymentsTable({ fixed = {}, urlState = true }) {
-  const viewer = useViewer();
+  const viewer = useViewer();
+
   const [urlParams, setUrl] = useListParams();
   const [local, setLocal] = useState({ page: 1, pageSize: 20 });
   const params = urlState ? urlParams : local;
@@ -240,7 +242,10 @@ export function EmploymentDetailPage() {
                         </p>
                       </div>
                     </div>
-                    <StatusBadge status={p.status} />
+                    <div className="flex items-center gap-2">
+                      <StatusBadge status={p.status} />
+                      <Slot name="ProcedureAction" e={e} p={p} />
+                    </div>
                   </div>
                   {p.restricted ? (
                     <p className="mt-3 flex items-center gap-2 text-sm text-muted">
@@ -310,6 +315,7 @@ export function EmploymentDetailPage() {
         </div>
 
         <div className="space-y-6">
+          <Slot name="EmploymentPanel" e={e} />
           <Section title="Hiring">
             <DetailList
               columns={1}

@@ -6,6 +6,7 @@ import { Toaster } from 'sonner';
 import { AuthProvider } from './shared/auth.jsx';
 import { ConfirmProvider } from './shared/ui/overlay.jsx';
 import App from './App.jsx';
+import './ops/index.js'; // operational actions on the shared record pages
 import './index.css';
 
 const queryClient = new QueryClient({

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { Profile2User, Archive, ArchiveTick, Refresh, DocumentDownload, Eye } from 'iconsax-react';
 import { api } from '../api.js';
 import { useApi, useAction, useListParams } from '../hooks.js';
@@ -11,6 +11,7 @@ import { DataTable, Pagination, Toolbar } from '../ui/table.jsx';
 import { useConfirm } from '../ui/overlay.jsx';
 import { AuthedAvatar, BackLink, DetailHeader, FileRow, PageSkeleton, Section, Timeline } from '../ui/detail.jsx';
 import { useViewer, useFilterOptions, CANDIDATE_STATUS, SUBMISSION_LABEL, options } from './common.jsx';
+import { Slot } from '../extensions.jsx';
 
 const DOC_LABEL = { PHOTO: 'Personal photo', PASSPORT_IMAGE: 'Passport', PASSPORT_COPY: 'Passport copy', SUPPORTING: 'Supporting document' };
 const SORTS = [
@@ -91,7 +92,7 @@ export function CandidatesPage() {
   const viewer = useViewer();
   return (
     <>
-      <PageHeader title="Candidates" description={viewer.platform ? 'Every candidate added by supply agencies.' : 'Every candidate your team added, with their CVs and where they were sent.'} />
+      <PageHeader title="Candidates" description={viewer.platform ? 'Every candidate added by supply agencies.' : 'Every candidate your team added, with their CVs and where they were sent.'} actions={<Slot name="CandidatesActions" />} />
       <CandidatesTable />
     </>
   );
@@ -101,7 +102,8 @@ export function CandidateDetailPage() {
   const { id } = useParams();
   const viewer = useViewer();
   const confirm = useConfirm();
-  const [tab, setTab] = useState('profile');
+  const [sp] = useSearchParams();
+  const [tab, setTab] = useState(sp.get('tab') ?? 'profile');
   const q = useApi(`/records/candidates/${id}`);
   const activity = useApi('/records/activity', { candidateId: id, pageSize: 100 });
   const inv = [`/records/candidates/${id}`, '/records/candidates', '/records/activity'];
@@ -124,6 +126,7 @@ export function CandidateDetailPage() {
         meta={[c.code, c.professionTitle, viewer.platform && c.supplyAgency?.name, `Added ${fmtDate(c.createdAt)}`].filter(Boolean).join(' · ')}
         actions={
           <>
+            <Slot name="CandidateActions" c={c} />
             {latest?.file && (
               <>
                 <Button variant="secondary" icon={Eye} onClick={() => openFile(`${base}/cvs/${latest.id}/file`)}>
@@ -238,6 +241,7 @@ export function CandidateDetailPage() {
 
       {tab === 'documents' && (
         <div className="grid gap-6 xl:grid-cols-2">
+          <Slot name="CandidateDocumentsPanel" c={c} />
           <Section title="Documents" description="The passport stays private: it’s never printed on the CV.">
             <div className="space-y-2">
               {c.documents.map((d) => (
