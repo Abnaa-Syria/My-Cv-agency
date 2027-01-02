@@ -3,6 +3,10 @@ import { useAuth } from '../auth.jsx';
 import { config } from '../../config.js';
 
 /** Who is looking: the platform, or an agency of one type. Decides labels, filters and actions. */
+/** Search box hint: passport numbers are searchable on the supply side, sponsor ID numbers on the receiving side. */
+export const pipelineSearchHint = (viewer) =>
+  viewer.platform ? 'Name, code, passport or sponsor ID' : viewer.supply ? 'Name, code or passport no.' : 'Name, code or sponsor ID no.';
+
 export function useViewer() {
   const { user, can } = useAuth();
   const platform = config.scope === 'PLATFORM';

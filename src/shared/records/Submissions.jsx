@@ -10,7 +10,7 @@ import { FilterDateRange, FilterSelect, SearchInput, Textarea, useForm } from '.
 import { DataTable, Pagination, Toolbar } from '../ui/table.jsx';
 import { Modal } from '../ui/overlay.jsx';
 import { AuthedAvatar, BackLink, DetailHeader, FileRow, PageSkeleton, Section, Stepper, Timeline } from '../ui/detail.jsx';
-import { useViewer, useFilterOptions, SUBMISSION_STATUS, SUBMISSION_LABEL, options } from './common.jsx';
+import { useViewer, useFilterOptions, SUBMISSION_STATUS, SUBMISSION_LABEL, options, pipelineSearchHint } from './common.jsx';
 import { Slot } from '../extensions.jsx';
 
 const DOC_LABEL = { PHOTO: 'Personal photo', PASSPORT_IMAGE: 'Passport', PASSPORT_COPY: 'Passport copy', SUPPORTING: 'Supporting document' };
@@ -44,7 +44,7 @@ export function SubmissionsTable({ fixed = {}, urlState = true }) {
   return (
     <Card className="overflow-hidden">
       <Toolbar>
-        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Candidate name or code" />
+        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder={pipelineSearchHint(viewer)} />
         <FilterSelect label="Status" value={params.status} onChange={(status) => update({ status })} options={options(SUBMISSION_STATUS, SUBMISSION_LABEL)} />
         {viewer.platform && !fixed.supplyAgencyId && <FilterSelect label="From" value={params.supplyAgencyId} onChange={(v) => update({ supplyAgencyId: v })} options={supplyOpts.agencies} />}
         {viewer.platform && !fixed.demandAgencyId && <FilterSelect label="To" value={params.demandAgencyId} onChange={(v) => update({ demandAgencyId: v })} options={demandOpts.agencies} />}

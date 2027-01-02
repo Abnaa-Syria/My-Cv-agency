@@ -17,6 +17,7 @@ import { EmployeesPage, UsersPage, RolesPage, AgencyProfilePage } from './pages/
 import { CandidateFormPage } from './ops/CandidateForm.jsx';
 import { SendCvsPage } from './ops/SendCvsPage.jsx';
 import { HiringPage } from './ops/HiringPage.jsx';
+import { TrackPage } from './pages/TrackPage.jsx';
 
 const gated = (permission, element) => <RequirePermission permission={permission}>{element}</RequirePermission>;
 
@@ -52,6 +53,9 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      {/* Public: the worker and the sponsor track progress without signing in. */}
+      <Route path="/track" element={<TrackPage />} />
+      <Route path="/track/:token" element={<TrackPage />} />
       <Route
         element={
           <RequireAuth>

@@ -82,6 +82,7 @@ function CandidateForm({ lookups, candidate }) {
     phone: candidate?.phone ?? '',
     email: candidate?.email ?? '',
     dateOfBirth: dayOf(candidate?.dateOfBirth),
+    passportNumber: candidate?.passportNumber ?? '',
     professionId: candidate ? (knownProfession ? candidate.profession.id : OTHER) : '',
     professionTitle: candidate && !knownProfession ? candidate.professionTitle : '',
     yearsOfExperience: candidate?.yearsOfExperience ?? '',
@@ -107,6 +108,7 @@ function CandidateForm({ lookups, candidate }) {
         phone: text(v.phone),
         email: text(v.email),
         dateOfBirth: v.dateOfBirth ? apiDay(v.dateOfBirth) : null,
+        passportNumber: text(v.passportNumber),
         ...(v.professionId === OTHER ? { professionId: null, professionTitle: text(v.professionTitle) ?? undefined } : { professionId: v.professionId ? Number(v.professionId) : null }),
         ...(String(v.yearsOfExperience).trim() !== '' && { yearsOfExperience: Number(v.yearsOfExperience) }),
         skills: v.skills,
@@ -135,6 +137,7 @@ function CandidateForm({ lookups, candidate }) {
     if (v.professionId === OTHER && !v.professionTitle.trim()) missing.professionTitle = 'Enter the profession';
     if (!editing && !v.photo) missing.photoFileId = 'Upload the personal photo';
     if (!editing && !v.passport) missing.passportFileId = 'Upload the passport';
+    if (v.passportNumber.trim() && !v.dateOfBirth) missing.dateOfBirth = 'Enter the date of birth. It’s needed with the passport number for tracking.';
     if (Object.keys(missing).length) return f.setErrors(missing);
     const res = await save.mutateAsync(v);
     navigate(`/candidates/${res.id ?? candidate.id}`);
@@ -165,6 +168,13 @@ function CandidateForm({ lookups, candidate }) {
               <Input label="Phone" type="tel" hint="With the country code" {...bind('phone')} />
               <Input label="Email" type="email" {...bind('email')} />
               <Input label="Date of birth" type="date" max={new Date(Date.now() - 16 * 365.25 * 86400000).toISOString().slice(0, 10)} {...bind('dateOfBirth')} />
+              <Input
+                label="Passport number"
+                autoComplete="off"
+                spellCheck={false}
+                hint="Private. Never on the CV. The worker uses it with the date of birth to track the application."
+                {...bind('passportNumber')}
+              />
             </div>
           </FormSection>
 

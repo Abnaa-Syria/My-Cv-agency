@@ -87,6 +87,14 @@ export function LoginPage() {
           Log in
         </Button>
       </form>
+      {config.trackingPath && (
+        <p className="mt-8 border-t border-line pt-6 text-center text-sm text-muted">
+          A worker or an employer?{' '}
+          <Link to={config.trackingPath} className="font-semibold text-iris-500 hover:text-iris-600">
+            Track an application
+          </Link>
+        </p>
+      )}
     </AuthLayout>
   );
 }

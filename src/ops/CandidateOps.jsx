@@ -8,6 +8,7 @@ import { Input, Select } from '../shared/ui/form.jsx';
 import { Modal, useConfirm } from '../shared/ui/overlay.jsx';
 import { Section } from '../shared/ui/detail.jsx';
 import { FileDrop, useOp, useOps } from './common.jsx';
+import { TrackingLinkButton } from './TrackingLink.jsx';
 
 /** "Add candidate" on the candidates page. */
 export function CandidatesActions() {
@@ -49,6 +50,7 @@ export function CandidateActions({ c }) {
           Edit
         </Button>
       )}
+      {ops.candidates && c.status !== 'ARCHIVED' && <TrackingLinkButton path={`/ops/candidates/${c.id}/tracking-link`} audience="WORKER" />}
       {ops.candidates && c.status !== 'ARCHIVED' && (
         <Button variant="secondary" icon={Refresh} loading={regen.isPending} onClick={() => regen.mutate()}>
           Regenerate CV

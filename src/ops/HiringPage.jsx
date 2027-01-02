@@ -42,7 +42,7 @@ export function HiringPage() {
               { value: 'hired', label: 'Hired', count: counts.HIRED },
             ]}
           />
-          <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Candidate name" />
+          <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Name, code or sponsor ID no." />
         </Toolbar>
         <DataTable
           columns={[

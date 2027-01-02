@@ -1,8 +1,7 @@
 import { Link } from 'react-router';
 import {
   ArrowLeft2, DocumentText, Eye, DocumentDownload, TickCircle, Clock, Profile2User, Send2, Timer1, CloseCircle, UserTick, Edit2,
-  Airplane, ShieldTick, Back, Archive, ArchiveTick, Note, Trash, DocumentUpload, Danger, Refresh, Gallery,
-} from 'iconsax-react';
+  Airplane, ShieldTick, Back, Archive, ArchiveTick, Note, Trash, DocumentUpload, Danger, Refresh, Gallery, Link21 } from 'iconsax-react';
 import { useAuthedImage } from '../hooks.js';
 import { fmtDateTime, fmtRelative, fileSize, humanize, initials } from '../format.js';
 import { openFile, downloadFile } from '../files.js';
@@ -173,6 +172,8 @@ export const EVENT = {
   GUARANTEE_RETURNED: ['Returned during guarantee', Back, 'error'],
   GUARANTEE_RETURN_CORRECTED: ['Return record corrected', Edit2, 'warning'],
   GUARANTEE_COMPLETED: ['Guarantee completed', ShieldTick, 'success'],
+  TRACKING_LINK_CREATED: ['Tracking link created', Link21, 'neutral'],
+  TRACKING_LINK_RESET: ['Tracking link replaced', Link21, 'warning'],
 };
 export const eventLabel = (t) => EVENT[t]?.[0] ?? humanize(t);
 const TONE = { iris: 'bg-iris-50 text-iris-500', success: 'bg-success-soft text-success', warning: 'bg-warning-soft text-warning', error: 'bg-error-soft text-error', info: 'bg-info-soft text-info', neutral: 'bg-[#eef0f7] text-muted' };

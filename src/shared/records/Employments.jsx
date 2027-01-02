@@ -8,7 +8,7 @@ import { Badge, Button, Card, DetailList, EmptyState, ErrorState, PageHeader, St
 import { FilterDateRange, FilterSelect, SearchInput, Input, Select, Textarea, useForm } from '../ui/form.jsx';
 import { DataTable, Pagination, Toolbar } from '../ui/table.jsx';
 import { AuthedAvatar, BackLink, DetailHeader, FileRow, PageSkeleton, Section, Timeline } from '../ui/detail.jsx';
-import { useViewer, useFilterOptions, options } from './common.jsx';
+import { useViewer, useFilterOptions, options, pipelineSearchHint } from './common.jsx';
 import { Slot } from '../extensions.jsx';
 
 const GUARANTEE_LABEL = { NOT_STARTED: 'Not started', ACTIVE: 'In guarantee', COMPLETED: 'Completed', RETURNED: 'Returned' };
@@ -43,7 +43,7 @@ export function EmploymentsTable({ fixed = {}, urlState = true }) {
   return (
     <Card className="overflow-hidden">
       <Toolbar>
-        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Candidate name or code" />
+        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder={pipelineSearchHint(viewer)} />
         <FilterSelect label="Arrival" value={params.arrival} onChange={(arrival) => update({ arrival })} options={options(['AWAITING', 'ARRIVED', 'NOT_ARRIVED'], ARRIVAL_LABEL)} />
         <FilterSelect label="Guarantee" value={params.guarantee} onChange={(guarantee) => update({ guarantee })} options={options(['NOT_STARTED', 'ACTIVE', 'COMPLETED', 'RETURNED'], GUARANTEE_LABEL)} />
         {viewer.platform && !fixed.supplyAgencyId && <FilterSelect label="From" value={params.supplyAgencyId} onChange={(v) => update({ supplyAgencyId: v })} options={supplyOpts.agencies} />}

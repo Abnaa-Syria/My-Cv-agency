@@ -10,6 +10,8 @@ export const config = {
   wrongScopeMessage: 'This is a MyCV platform account. Use the admin dashboard instead.',
   loginHeadline: 'Your agency’s work, in one place.',
   loginSubline: 'Do your recruitment work, manage your team and follow every CV.',
+  /** Public page where workers and sponsors track an application (see pages/TrackPage.jsx). */
+  trackingPath: '/track',
   /** Routes of record pages, used by the shared record components to link to each other. */
   links: {
     candidate: (id) => `/candidates/${id}`,

@@ -36,7 +36,7 @@ export function CandidatesTable({ fixed = {}, urlState = true }) {
   return (
     <Card className="overflow-hidden">
       <Toolbar>
-        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Name, code or phone" />
+        <SearchInput value={params.search} onChange={(search) => update({ search })} placeholder="Name, code, phone or passport no." />
         <FilterSelect label="Status" value={params.status} onChange={(status) => update({ status })} options={options(CANDIDATE_STATUS)} />
         {viewer.platform && !fixed.supplyAgencyId && <FilterSelect label="Agency" value={params.supplyAgencyId} onChange={(v) => update({ supplyAgencyId: v })} options={opts.agencies} />}
         {!viewer.platform && !fixed.createdById && opts.employees.length > 0 && (
@@ -186,6 +186,7 @@ export function CandidateDetailPage() {
                   { label: 'Full name', value: c.fullName },
                   { label: 'Candidate code', value: c.code },
                   { label: 'Date of birth', value: c.dateOfBirth && fmtDate(c.dateOfBirth) },
+                  { label: 'Passport number', value: c.passportNumber },
                   { label: 'Nationality', value: c.nationality?.nameEn },
                   { label: 'Country of residence', value: c.residenceCountry?.nameEn },
                   { label: 'Phone', value: c.phone },
